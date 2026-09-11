@@ -1,0 +1,50 @@
+[
+  {
+    "id": 1,
+    "tgl": "05 Agt 2026",
+    "nama": "Wahyu Marvel",
+    "kelas": "XI TKJ 2",
+    "keluhan": "Pusing, Demam",
+    "status": "Istirahat"
+  },
+  {
+    "id": 2,
+    "tgl": "05 Agt 2026",
+    "nama": "Riska Kiki",
+    "kelas": "XI RPL 2",
+    "keluhan": "Sakit Perut (Maag)",
+    "status": "Selesai"
+  },
+  {
+    "id": 3,
+    "tgl": "04 Agt 2026",
+    "nama": "M.Al RAffi",
+    "kelas": "XI TKJ 2",
+    "keluhan": "Luka Ringan Jatuh",
+    "status": "Selesai"
+  },
+  {
+    "id": 4,
+    "tgl": "04 Agt 2026",
+    "nama": "Diana Putri",
+    "kelas": "X TKJ 2",
+    "keluhan": "Asma Kambuh",
+    "status": "Izin Pulang"
+  },
+  {
+    "id": 5,
+    "tgl": "03 Agt 2026",
+    "nama": "Fajar Maulana",
+    "kelas": "X TKR 3",
+    "keluhan": "Mual, Muntah",
+    "status": "Izin Pulang"
+  },
+  {
+    "id": 6,
+    "tgl": "03 Agt 2026",
+    "nama": "Nabila Khanza",
+    "kelas": "XI RPL 1",
+    "keluhan": "Kram Perut",
+    "status": "Istirahat"
+  }
+]

@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SakitYUKS SMKN 12 Malang</title>
+    
+    <!-- Google Fonts: Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+
+    <!-- Custom Style -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- SweetAlert2 (Fitur Popup) -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        brandBg: '#EAF4FC', 
+                        cardBg: '#FFFFFF',
+                        primaryBlue: '#3B82F6',
+                        dangerRed: '#EF4444',
+                        textMain: '#1F2937',
+                        textMuted: '#6B7280',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #EAF4FC;
+            min-height: 100vh;
+        }
+        
+        .mini-input {
+            border: 1px solid #E5E7EB;
+            border-radius: 4px;
+            height: 24px;
+            width: 100%;
+            margin-bottom: 8px;
+        }
+        
+        .card-shadow {
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .card-shadow:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Custom Scrollbar for table */
+        .custom-scrollbar::-webkit-scrollbar {
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1; 
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8; 
+        }
+    </style>
+</head>
+<body class="text-textMain font-sans antialiased overflow-x-hidden">
+
+    <!-- ================= VIEW: LOGIN ================= -->
+    <div id="login-view" class="fixed inset-0 bg-brandBg z-[100] flex items-center justify-center transition-opacity duration-300">
+        <div class="bg-white p-8 rounded-2xl shadow-xl w-full max-w-md mx-4">
+            <div class="flex items-center justify-center gap-3 mb-8">
+                <div class="relative w-10 h-10 flex items-center justify-center">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2L2 22H22L12 2Z" fill="#10B981" opacity="0.8"/>
+                        <path d="M12 8L6 20H18L12 8Z" fill="#059669"/>
+                        <circle cx="12" cy="16" r="2" fill="white"/>
+                    </svg>
+                </div>
+                <div class="leading-tight text-center">
+                    <h1 class="text-2xl font-bold text-gray-800 m-0">SakitYUKS</h1>
+                    <p class="text-xs text-gray-500 m-0 font-medium tracking-wide">Portal Layanan UKS Siswa</p>
+                </div>
+            </div>
+            
+            <div id="login-form">
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Nama Lengkap</label>
+                    <div class="relative">
+                        <i class="fa-solid fa-user absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                        <input type="text" id="login-nama" class="w-full pl-10 pr-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Masukkan nama Anda..." required>
+                    </div>
+                </div>
+                <div class="mb-6">
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Kelas</label>
+                    <div class="relative">
+                        <i class="fa-solid fa-graduation-cap absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                        <input type="text" id="login-kelas" class="w-full pl-10 pr-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Contoh: X TKJ 1" required>
+                    </div>
+                </div>
+                <button id="login-button" type="button" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2.5 rounded-lg transition active:scale-95 flex justify-center items-center gap-2">
+                    Masuk <i class="fa-solid fa-arrow-right-to-bracket"></i>
+                </button>
+            </div>
+            <p class="text-center text-xs text-gray-400 mt-6">Silakan isi identitas Anda untuk mengakses layanan UKS.</p>
+        </div>
+    </div>
+
+    <!-- ================= VIEW: MAIN APP ================= -->
+    <div id="main-app" class="hidden opacity-0 transition-opacity duration-300">
+        <!-- Navbar -->
+        <nav class="bg-white px-6 py-3 flex items-center justify-between border-b border-gray-100 sticky top-0 z-50 shadow-sm">
+            <!-- Logo -->
+            <div class="flex items-center gap-2 cursor-pointer">
+                <div class="relative w-8 h-8 flex items-center justify-center">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2L2 22H22L12 2Z" fill="#10B981" opacity="0.8"/>
+                        <path d="M12 8L6 20H18L12 8Z" fill="#059669"/>
+                        <circle cx="12" cy="16" r="2" fill="white"/>
+                    </svg>
+                </div>
+                <div class="leading-tight">
+                    <h1 class="text-lg font-bold text-gray-800 m-0">SakitYUKS</h1>
+                    <p class="text-[10px] text-gray-500 m-0 font-medium tracking-wide">SMKN 12 Malang</p>
+                </div>
+            </div>
+
+            <!-- Search -->
+            <div class="hidden md:flex items-center gap-4 flex-1 max-w-md ml-12">
+                <div class="relative w-full">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 text-sm"></i>
+                    <input type="text" placeholder="Cari layanan..." class="w-full bg-gray-50 border border-gray-200 rounded-full py-1.5 pl-9 pr-4 text-sm focus:outline-none focus:ring-1 focus:ring-blue-500">
+                </div>
+            </div>
+
+            <!-- Navigation Links & Profile -->
+            <ul class="flex items-center gap-4 md:gap-6 ml-auto text-sm font-medium text-gray-600 relative">
+                <li class="hidden md:block">
+                    <button type="button" class="bg-blue-600 text-white px-4 py-1.5 rounded-md hover:bg-blue-700 transition">Beranda</button>
+                </li>
+                <!-- Dropdown Menu -->
+                <li class="relative group hidden md:block">
+                    <button type="button" class="flex items-center gap-1 hover:text-blue-600 cursor-pointer text-gray-800 py-2 bg-transparent border-none">
+                        Layanan <i class="fa-solid fa-chevron-down text-[10px] transition group-hover:rotate-180"></i>
+                    </button>
+                    <div class="absolute top-full mt-0 left-0 w-48 bg-white border border-gray-100 rounded-md shadow-lg py-2 z-50 hidden group-hover:block">
+                        <button type="button" onclick="formLayanan('Layanan Darurat')" class="w-full text-left block px-4 py-1.5 text-sm hover:bg-blue-50 text-gray-700">Layanan Darurat</button>
+                        <button type="button" onclick="formLayanan('Permintaan Obat')" class="w-full text-left block px-4 py-1.5 text-sm hover:bg-blue-50 text-gray-700">Permintaan Obat</button>
+                        <button type="button" onclick="formLayanan('Pemesanan Kamar')" class="w-full text-left block px-4 py-1.5 text-sm hover:bg-blue-50 text-gray-700">Pemesanan Kamar</button>
+                        <button type="button" onclick="stok()" class="w-full text-left block px-4 py-1.5 text-sm hover:bg-blue-50 text-gray-700">Cek Stok</button>
+                    </div>
+                </li>
+                
+                <!-- User Profile Display -->
+                <li class="relative group">
+                    <div class="flex items-center gap-3 cursor-pointer hover:opacity-80">
+                        <div class="text-right hidden md:block">
+                            <span class="block text-sm font-bold text-gray-800 leading-tight" id="nav-user-name">Siswa</span>
+                            <span class="block text-[10px] text-blue-500 font-medium leading-tight" id="nav-user-class">Kelas</span>
+                        </div>
+                        <div class="w-9 h-9 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 shrink-0 border border-blue-200">
+                            <i class="fa-solid fa-user text-sm"></i>
+                        </div>
+                    </div>
+                    <!-- Logout Dropdown -->
+                    <div class="absolute top-full right-0 mt-2 w-32 bg-white border border-gray-100 rounded-md shadow-lg py-1 z-50 hidden group-hover:block">
+                        <button type="button" onclick="handleLogout()" class="w-full text-left block px-4 py-2 text-sm text-red-600 hover:bg-red-50"><i class="fa-solid fa-sign-out-alt mr-2"></i>Keluar</button>
+                    </div>
+                </li>
+            </ul>
+        </nav>
+
+        <main class="max-w-[1200px] mx-auto p-4 md:p-8 pt-6">
+            <section id="beranda" class="hero-section">
+                <div class="hero-content">
+                    <span class="hero-badge">Portal UKS SMKN 12 Malang</span>
+                    <h2>Selamat datang di SakitYUKS</h2>
+                    <p>
+                        Layanan kesehatan siswa yang cepat, aman, dan terorganisir untuk membantu siswa
+                        mendapatkan pertolongan tepat saat butuh perawatan ringan atau pendampingan medis.
+                    </p>
+                    <div class="hero-actions">
+                        <button type="button" class="primary-btn" onclick="emergency()">
+                            <i class="fa-solid fa-truck-medical"></i> Layanan Darurat
+                        </button>
+                        <button type="button" class="secondary-btn" onclick="document.getElementById('layanan').scrollIntoView({behavior:'smooth'});">
+                            <i class="fa-solid fa-circle-info"></i> Lihat Layanan
+                        </button>
+                    </div>
+                    <div class="hero-meta">
+                        <div>
+                            <strong>24/7</strong>
+                            <span>Pelayanan UKS</span>
+                        </div>
+                        <div>
+                            <strong>1.500+</strong>
+                            <span>Siswa terlayani</span>
+                        </div>
+                        <div>
+                            <strong>98%</strong>
+                            <span>Kepuasan siswa</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-panel">
+                    <div class="panel-card panel-card-primary">
+                        <div class="panel-icon blue">
+                            <i class="fa-solid fa-heart-pulse"></i>
+                        </div>
+                        <div>
+                            <span class="mini-label">Kesehatan siswa</span>
+                            <strong>Monitor kondisi harian</strong>
+                        </div>
+                    </div>
+                    <div class="panel-card">
+                        <div class="panel-icon green">
+                            <i class="fa-solid fa-pills"></i>
+                        </div>
+                        <div>
+                            <span class="mini-label">Obat tersedia</span>
+                            <strong>Stok selalu siap</strong>
+                        </div>
+                    </div>
+
+                    <div class="feature-panel">
+                        <div class="feature-panel-header">
+                            <span>Fitur cepat</span>
+                            <i class="fa-solid fa-bolt"></i>
+                        </div>
+
+                        <div class="feature-list">
+                            <button type="button" onclick="formLayanan('Pendaftaran Masuk UKS')" class="feature-item">
+                                <span class="feature-icon blue"><i class="fa-solid fa-clipboard-list"></i></span>
+                                <span class="feature-text">
+                                    <strong>Pendaftaran</strong>
+                                    <small>Catat kunjungan UKS</small>
+                                </span>
+                            </button>
+
+                            <button type="button" onclick="stok()" class="feature-item">
+                                <span class="feature-icon orange"><i class="fa-solid fa-box-open"></i></span>
+                                <span class="feature-text">
+                                    <strong>Stok obat</strong>
+                                    <small>Cek kebutuhan medis</small>
+                                </span>
+                            </button>
+
+                            <button type="button" onclick="formLayanan('Izin Pulang')" class="feature-item">
+                                <span class="feature-icon green"><i class="fa-solid fa-house-chimney-medical"></i></span>
+                                <span class="feature-text">
+                                    <strong>Izin pulang</strong>
+                                    <small>Ajukan jadwal kembali</small>
+                                </span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="panel-card panel-card-callout">
+                        <span>Butuh bantuan cepat?</span>
+                        <button type="button" onclick="emergency()">Hubungi UKS</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="layanan" class="services-section">
+                <div class="section-header">
+                    <span class="section-kicker">Layanan</span>
+                    <h3>Solusi kebutuhan kesehatan siswa</h3>
+                </div>
+
+                <div class="services-grid">
+                    <article class="service-item service-red">
+                        <div class="service-icon"><i class="fa-solid fa-truck-medical"></i></div>
+                        <h4>Layanan Darurat</h4>
+                        <p>Penanganan cepat untuk kondisi darurat dan pertolongan pertama saat siswa butuh bantuan segera.</p>
+                        <button type="button" onclick="emergency()">Ajukan bantuan</button>
+                    </article>
+
+                    <article class="service-item service-blue">
+                        <div class="service-icon"><i class="fa-solid fa-pills"></i></div>
+                        <h4>Permintaan Obat</h4>
+                        <p>Pengajuan obat ringan dan konsultasi kesehatan untuk siswa yang membutuhkan penanganan cepat.</p>
+                        <button type="button" onclick="formLayanan('Permintaan Obat')">Pesan obat</button>
+                    </article>
+
+                    <article class="service-item service-orange">
+                        <div class="service-icon"><i class="fa-solid fa-prescription-bottle-medical"></i></div>
+                        <h4>Cek Stok Obat</h4>
+                        <p>Informasi stok obat dari UKS agar siswa dan petugas bisa memantau kebutuhan secara real-time.</p>
+                        <button type="button" onclick="stok()">Lihat stok</button>
+                    </article>
+
+                    <article class="service-item service-green">
+                        <div class="service-icon"><i class="fa-solid fa-bed"></i></div>
+                        <h4>Pemesanan Kamar</h4>
+                        <p>Penjadwalan ruang istirahat atau perawatan sementara untuk siswa yang butuh pemulihan ringan.</p>
+                        <button type="button" onclick="formLayanan('Pemesanan Kamar')">Pesan kamar</button>
+                    </article>
+                </div>
+            </section>
+            
+            <!-- SECTION: Statistik Kesehatan Sekolah -->
+            <div class="mb-8">
+                <h2 class="text-lg font-bold text-gray-800 mb-4 border-l-4 border-blue-500 pl-3">Statistik Kesehatan Sekolah</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <!-- Stat 1: Rata-rata Tinggi -->
+                    <div class="bg-white rounded-xl p-4 flex items-center gap-4 card-shadow border border-blue-50">
+                        <div class="w-12 h-12 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center text-xl shrink-0">
+                            <i class="fa-solid fa-person-arrow-up-from-line"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-500 font-medium uppercase tracking-wider mb-1">Rata-rata Tinggi Badan</p>
+                            <h3 class="text-2xl font-bold text-gray-800">162.5 <span class="text-sm font-normal text-gray-500">cm</span></h3>
+                            <p class="text-[10px] text-green-500 mt-1"><i class="fa-solid fa-arrow-trend-up"></i> Data dari 1500 siswa</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Stat 2: Rata-rata Berat -->
+                    <div class="bg-white rounded-xl p-4 flex items-center gap-4 card-shadow border border-green-50">
+                        <div class="w-12 h-12 rounded-full bg-green-100 text-green-600 flex items-center justify-center text-xl shrink-0">
+                            <i class="fa-solid fa-weight-scale"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-500 font-medium uppercase tracking-wider mb-1">Rata-rata Berat Badan</p>
+                            <h3 class="text-2xl font-bold text-gray-800">56.8 <span class="text-sm font-normal text-gray-500">kg</span></h3>
+                            <p class="text-[10px] text-green-500 mt-1"><i class="fa-solid fa-check-circle"></i> Kategori Normal</p>
+                        </div>
+                    </div>
+
+                    <!-- Stat 3: Total Kunjungan (Bulan ini) -->
+                    <div class="bg-white rounded-xl p-4 flex items-center gap-4 card-shadow border border-orange-50">
+                        <div class="w-12 h-12 rounded-full bg-orange-100 text-orange-600 flex items-center justify-center text-xl shrink-0">
+                            <i class="fa-solid fa-bed-pulse"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-500 font-medium uppercase tracking-wider mb-1">Kunjungan Bulan Ini</p>
+                            <h3 class="text-2xl font-bold text-gray-800" id="total-kunjungan">48 <span class="text-sm font-normal text-gray-500">Siswa</span></h3>
+                            <p class="text-[10px] text-red-500 mt-1"><i class="fa-solid fa-arrow-trend-up"></i> +12% dari bulan lalu</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LAYOUT: Top Row Cards -->
+            <div class="flex flex-col md:flex-row gap-6 mb-6 items-stretch">
+                <!-- Card 1: Layanan Darurat -->
+                <div class="bg-white rounded-[1.5rem] p-6 card-shadow w-full md:w-[28%] flex flex-col relative overflow-hidden">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-red-50 flex items-center justify-center text-red-500 shrink-0">
+                            <i class="fa-solid fa-truck-medical text-lg"></i>
+                        </div>
+                        <h2 class="font-bold text-sm leading-tight">Layanan Darurat &<br>Pertolongan Pertama</h2>
+                    </div>
+                    
+                    <button onclick="emergency()" class="w-full bg-red-500 hover:bg-red-600 text-white font-bold py-2.5 rounded-lg text-sm mb-6 shadow-[0_4px_14px_0_rgba(239,68,68,0.39)] transition active:scale-95">
+                        EMERGENCY
+                    </button>
+                    
+                    <div class="flex items-start gap-3 mb-3">
+                        <i class="fa-solid fa-phone-volume text-blue-500 mt-1"></i>
+                        <p class="text-[11px] text-gray-500 leading-tight">Meminta bantuan medis segera ke tempat.</p>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <i class="fa-solid fa-suitcase-medical text-orange-400 mt-1"></i>
+                        <p class="text-[11px] text-gray-500 leading-tight">Meminta instruksi prosedur & pertolongan pertama untuk menangani cedera dan penyakit.</p>
+                    </div>
+                </div>
+
+                <!-- Card 2: Permintaan Obat Ringan -->
+                <div class="bg-white rounded-[1.5rem] p-6 card-shadow w-full md:w-[42%] flex flex-col">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-orange-50 flex items-center justify-center text-orange-400 shrink-0">
+                            <i class="fa-solid fa-pills text-lg"></i>
+                        </div>
+                        <h2 class="font-bold text-sm">Permintaan Obat Ringan</h2>
+                    </div>
+                    
+                    <div class="bg-[#F8FAFC] border border-gray-100 rounded-xl p-4 flex-1">
+                        <div class="flex gap-1.5 mb-3">
+                            <div class="w-2.5 h-2.5 rounded-full bg-red-400"></div>
+                            <div class="w-2.5 h-2.5 rounded-full bg-yellow-400"></div>
+                            <div class="w-2.5 h-2.5 rounded-full bg-green-400"></div>
+                        </div>
+                        
+                        <label class="text-[10px] font-semibold text-gray-600 block mb-1">Nama *</label>
+                        <div class="mini-input bg-white px-2 flex items-center text-[10px] text-gray-400 mb-2 truncate" id="card-nama-display">Silakan login</div>
+                        
+                        <label class="text-[10px] font-semibold text-gray-600 block mb-1">Gejala</label>
+                        <div class="mini-input bg-white px-2 flex items-center text-[10px] text-gray-400 mb-2"></div>
+                        
+                        <label class="text-[10px] font-semibold text-gray-600 block mb-1">Obat-obatan *</label>
+                        <div class="mini-input bg-white px-2 flex items-center justify-between text-[10px] text-gray-400 mb-4">
+                            Pilih Obat... <i class="fa-solid fa-chevron-down text-[8px]"></i>
+                        </div>
+                        
+                        <button onclick="formLayanan('Permintaan Obat Ringan')" class="w-full bg-blue-500 hover:bg-blue-600 transition active:scale-95 text-white text-[11px] font-semibold py-1.5 rounded-md">Kirim Permintaan</button>
+                    </div>
+                </div>
+
+                <!-- Card 3: Pemesanan Kamar -->
+                <div class="bg-white rounded-[1.5rem] p-6 card-shadow w-full md:w-[30%] flex flex-col relative cursor-pointer overflow-hidden room-card" onclick="formLayanan('Pemesanan Kamar')">
+                    <div class="fake-calendar hidden md:block">
+                        <div class="flex justify-between items-center mb-2">
+                            <i class="fa-solid fa-chevron-left text-[8px] text-gray-400"></i>
+                            <span class="text-[10px] font-bold text-gray-700">Agt 2026</span>
+                            <i class="fa-solid fa-chevron-right text-[8px] text-gray-400"></i>
+                        </div>
+                        <div class="grid grid-cols-7 gap-1 text-center text-[7px] text-gray-400 font-medium mb-1">
+                            <div>S</div><div>M</div><div>T</div><div>W</div><div>T</div><div>F</div><div>S</div>
+                        </div>
+                        <div class="grid grid-cols-7 gap-1 text-center text-[8px] font-medium">
+                            <div class="text-gray-300">26</div><div class="text-gray-300">27</div><div class="text-gray-300">28</div><div class="text-gray-300">29</div><div class="text-gray-300">30</div><div class="text-gray-300">31</div><div>1</div>
+                            <div>2</div><div>3</div><div>4</div><div class="bg-blue-100 text-blue-600 rounded-full w-4 h-4 mx-auto flex items-center justify-center">5</div><div>6</div><div>7</div><div>8</div>
+                            <div>9</div><div>10</div><div>11</div><div>12</div><div>13</div><div>14</div><div>15</div>
+                        </div>
+                    </div>
+                    
+                    <div class="room-content">
+                        <h2 class="font-bold text-sm mb-2 text-blue-600">Pemesanan Kamar Perawatan <i class="fa-solid fa-arrow-right text-[10px] ml-1"></i></h2>
+                        <p class="text-[11px] text-gray-500 leading-relaxed">
+                            Pemesanan kamar atau ruang perorangan untuk waktu penyembuhan atau istirahat.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LAYOUT: Bottom Row Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 mb-8">
+                <!-- Card 4: Pendaftaran -->
+                <div class="bg-white rounded-[1.5rem] p-6 card-shadow flex flex-col relative pt-16">
+                    <div class="absolute top-0 left-6 right-6 h-28 bg-[#EBF3FE] rounded-b-2xl border border-t-0 border-blue-100 flex justify-center -mt-2 z-0 opacity-80">
+                        <div class="mt-4 bg-white p-2 rounded shadow-sm w-3/4 h-16 border border-gray-100">
+                            <div class="h-1.5 w-1/2 bg-gray-200 rounded mb-2"></div>
+                            <div class="flex gap-2 mb-2">
+                                <div class="h-1.5 w-1/2 bg-gray-100 rounded"></div>
+                                <div class="h-1.5 w-1/2 bg-gray-100 rounded"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="absolute top-6 left-8 bg-blue-500 text-white w-8 h-8 rounded-lg flex items-center justify-center z-10 shadow-md">
+                        <i class="fa-solid fa-clipboard-list text-sm"></i>
+                    </div>
+                    <div class="mt-12 z-10 flex flex-col h-full">
+                        <h2 class="font-bold text-sm mb-2">Pendaftaran Masuk</h2>
+                        <p class="text-[10px] text-gray-500 leading-relaxed mb-4">
+                            Mencatat kedatangan awal siswa yang masuk ke UKS untuk pendataan.
+                        </p>
+                        <button onclick="formLayanan('Pendaftaran Masuk UKS')" class="w-full bg-blue-500 hover:bg-blue-600 text-white text-[11px] font-semibold py-2 rounded-lg transition mt-auto active:scale-95">Daftar</button>
+                    </div>
+                </div>
+
+                <!-- Card 5: Cek Stok -->
+                <div class="bg-white rounded-[1.5rem] p-6 card-shadow flex flex-col relative pt-16 cursor-pointer hover:bg-gray-50 transition" onclick="stok()">
+                    <div class="absolute top-0 left-6 right-6 h-24 bg-[#FFF5EB] rounded-b-2xl border border-t-0 border-orange-100 flex items-center justify-center gap-2 -mt-2 z-0 opacity-80">
+                        <i class="fa-solid fa-prescription-bottle-medical text-3xl text-orange-400"></i>
+                    </div>
+                    <div class="absolute top-6 left-8 bg-orange-400 text-white w-8 h-8 rounded-lg flex items-center justify-center z-10 shadow-md">
+                        <i class="fa-solid fa-box-open text-sm"></i>
+                    </div>
+                    <div class="mt-8 z-10 flex flex-col h-full">
+                        <h2 class="font-bold text-sm mb-2 text-orange-500">Cek Stok Obat <i class="fa-solid fa-arrow-right text-[10px] ml-1"></i></h2>
+                        <div class="space-y-2 mt-auto">
+                            <div class="flex justify-between items-center border-b border-dashed border-gray-200 pb-1">
+                                <span class="text-[11px] font-medium text-gray-600">Paracetamol</span>
+                                <span class="text-[11px] font-semibold text-green-500">75</span>
+                            </div>
+                            <div class="flex justify-between items-center border-b border-dashed border-gray-200 pb-1">
+                                <span class="text-[11px] font-medium text-gray-600">Antasida</span>
+                                <span class="text-[11px] font-semibold text-green-500">20</span>
+                            </div>
+                            <div class="flex justify-between items-center border-b border-dashed border-gray-200 pb-1">
+                                <span class="text-[11px] font-medium text-gray-600">Amoxsilin</span>
+                                <span class="text-[11px] font-semibold text-green-500">50</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 6: Pemeriksaan -->
+                <div class="bg-white rounded-[1.5rem] p-6 card-shadow flex flex-col relative pt-16 cursor-pointer" onclick="formLayanan('Pemeriksaan Mandiri')">
+                    <div class="absolute top-0 left-6 right-6 h-24 bg-[#E5F7F3] rounded-b-2xl border border-t-0 border-teal-100 flex items-center justify-center gap-3 -mt-2 z-0 opacity-80">
+                        <i class="fa-solid fa-stethoscope text-teal-400 text-3xl"></i>
+                    </div>
+                    <div class="absolute top-6 left-8 bg-teal-500 text-white w-8 h-8 rounded-lg flex items-center justify-center z-10 shadow-md">
+                        <i class="fa-solid fa-check text-sm"></i>
+                    </div>
+                    <div class="mt-8 z-10 flex flex-col h-full">
+                        <h2 class="font-bold text-sm mb-2 text-teal-600">Pemeriksaan <i class="fa-solid fa-arrow-right text-[10px] ml-1"></i></h2>
+                        <p class="text-[10px] text-gray-500 leading-relaxed mb-4">
+                            Memeriksa tanda vital, suhu tubuh, tekanan darah, dan keluhan spesifik.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 7: Izin Pulang -->
+                <div class="bg-white rounded-[1.5rem] p-6 card-shadow flex flex-col relative pt-16 cursor-pointer" onclick="formLayanan('Izin Pulang')">
+                    <div class="absolute top-0 left-6 right-6 h-28 bg-[#EBF7ED] rounded-b-2xl border border-t-0 border-green-100 flex items-center justify-center -mt-2 z-0 opacity-80">
+                        <i class="fa-solid fa-house-chimney-medical text-green-400 text-3xl"></i>
+                    </div>
+                    <div class="absolute top-6 left-8 bg-green-500 text-white w-8 h-8 rounded-lg flex items-center justify-center z-10 shadow-md">
+                        <i class="fa-solid fa-arrow-right-from-bracket text-sm"></i>
+                    </div>
+                    <div class="mt-12 z-10 flex flex-col h-full">
+                        <h2 class="font-bold text-sm mb-2 text-green-600">Izin Pulang <i class="fa-solid fa-arrow-right text-[10px] ml-1"></i></h2>
+                        <p class="text-[10px] text-gray-500 leading-relaxed mb-4">
+                            Membuat surat pengantar izin pulang karena kondisi kesehatan tidak memungkinkan.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION: Data & Filter Table -->
+            <div class="bg-white rounded-[1.5rem] p-6 card-shadow mb-6">
+                <div class="flex flex-col md:flex-row md:items-center justify-between mb-6 gap-4">
+                    <div>
+                        <h2 class="text-lg font-bold text-gray-800">Riwayat Kunjungan & Data UKS</h2>
+                        <p class="text-xs text-gray-500">Transparansi rekam medis dan data kunjungan.</p>
+                    </div>
+                    
+                    <!-- Controls (Filter & Download) -->
+                    <div class="flex flex-wrap items-center gap-3">
+                        <!-- Search Box -->
+                        <div class="relative">
+                            <i class="fa-solid fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 text-xs"></i>
+                            <input type="text" id="searchInput" onkeyup="filterTable()" placeholder="Cari nama atau kelas..." class="pl-8 pr-3 py-1.5 text-sm border border-gray-300 rounded-lg focus:ring-1 focus:ring-blue-500 focus:outline-none w-full md:w-48">
+                        </div>
+                        
+                        <!-- Filter Dropdown -->
+                        <select id="statusFilter" onchange="filterTable()" class="py-1.5 px-3 text-sm border border-gray-300 rounded-lg focus:ring-1 focus:ring-blue-500 focus:outline-none bg-white">
+                            <option value="all">Semua Status</option>
+                            <option value="Istirahat">Istirahat di UKS</option>
+                            <option value="Selesai">Selesai (Pulang Kelas)</option>
+                            <option value="Izin Pulang">Izin Pulang</option>
+                        </select>
+
+                        <!-- Download Button -->
+                        <button onclick="downloadCSV()" class="bg-green-600 hover:bg-green-700 text-white px-4 py-1.5 rounded-lg text-sm font-medium transition flex items-center gap-2 active:scale-95 shadow-sm">
+                            <i class="fa-solid fa-file-csv"></i> Download CSV
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Table -->
+                <div class="overflow-x-auto custom-scrollbar pb-2">
+                    <table class="w-full text-left border-collapse min-w-[700px]">
+                        <thead>
+                            <tr class="bg-gray-50 border-y border-gray-200">
+                                <th class="py-3 px-4 text-xs font-semibold text-gray-600 uppercase tracking-wider">Tanggal</th>
+                                <th class="py-3 px-4 text-xs font-semibold text-gray-600 uppercase tracking-wider">Nama Siswa</th>
+                                <th class="py-3 px-4 text-xs font-semibold text-gray-600 uppercase tracking-wider">Kelas</th>
+                                <th class="py-3 px-4 text-xs font-semibold text-gray-600 uppercase tracking-wider">Keluhan</th>
+                                <th class="py-3 px-4 text-xs font-semibold text-gray-600 uppercase tracking-wider">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody" class="text-sm divide-y divide-gray-100">
+                            <!-- Data akan di-render oleh JavaScript -->
+                        </tbody>
+                    </table>
+                    
+                    <!-- Empty State -->
+                    <div id="emptyState" class="hidden text-center py-8">
+                        <i class="fa-solid fa-folder-open text-3xl text-gray-300 mb-2"></i>
+                        <p class="text-gray-500 text-sm">Tidak ada data yang ditemukan.</p>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- Footer -->
+        <footer class="text-center py-6 text-[11px] text-gray-500 font-medium border-t border-gray-200 mt-4">
+            © 2026 SakitYUKS SMKN 12 Malang. Dibuat untuk sistem manajemen UKS.
+        </footer>
+    </div>
+
+    <!-- ================= JAVASCRIPT LOGIC ================= -->
+    <script>
+        // Data User Aktif (Tersimpan sementara saat login)
+        let activeUser = {
+            nama: '',
+            kelas: ''
+        };
+
+        // --- 1. SETUP SWEETALERT ---
+        const swalCustom = Swal.mixin({
+            customClass: {
+                popup: 'rounded-2xl shadow-2xl border-0',
+                confirmButton: 'bg-blue-600 text-white px-5 py-2 mx-2 rounded-lg font-semibold hover:bg-blue-700 transition',
+                cancelButton: 'bg-gray-100 text-gray-700 px-5 py-2 mx-2 rounded-lg font-semibold hover:bg-gray-200 transition',
+                title: 'text-xl font-bold text-gray-800 font-sans'
+            },
+            buttonsStyling: false,
+        });
+
+        const API_BASE_URL = 'http://localhost:3000';
+        const LOCAL_STORAGE_KEY = 'sakityuks_registrations_offline';
+        const MAX_HISTORY_ITEMS = 20;
+
+        function normalizeRegistrations(data = []) {
+            if (!Array.isArray(data)) return [];
+
+            const seen = new Set();
+            const cleaned = [];
+
+            data.forEach((item) => {
+                if (!item || typeof item !== 'object') return;
+
+                const normalized = {
+                    id: item.id ?? Date.now() + Math.random(),
+                    tgl: String(item.tgl ?? '').trim(),
+                    nama: String(item.nama ?? '').trim(),
+                    kelas: String(item.kelas ?? '').trim(),
+                    keluhan: String(item.keluhan ?? '').trim(),
+                    status: String(item.status ?? '').trim()
+                };
+
+                if (!normalized.nama || !normalized.kelas || !normalized.keluhan) return;
+                if (normalized.nama.toLowerCase() === 'zhorif faqihan nugroho') return;
+
+                const uniqueKey = `${normalized.id}|${normalized.tgl}|${normalized.nama}|${normalized.kelas}|${normalized.keluhan}|${normalized.status}`;
+
+                if (seen.has(uniqueKey)) return;
+
+                seen.add(uniqueKey);
+                cleaned.push(normalized);
+            });
+
+            return cleaned
+                .sort((a, b) => (Number(b.id) || 0) - (Number(a.id) || 0))
+                .slice(0, MAX_HISTORY_ITEMS);
+        }
+
+        // --- 2. SISTEM LOGIN (Nama & Kelas Saja) ---
+        let currentView = 'login';
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const inputNama = document.getElementById('login-nama').value.trim();
+            const inputKelas = document.getElementById('login-kelas').value.trim();
+
+            if(inputNama && inputKelas) {
+                // Simpan data user
+                activeUser.nama = inputNama;
+                activeUser.kelas = inputKelas;
+
+                // Update UI Profile di Navbar
+                document.getElementById('nav-user-name').textContent = activeUser.nama;
+                document.getElementById('nav-user-class').textContent = activeUser.kelas;
+                
+                // Update UI Dummy Permintaan Obat Ringan (di card 2)
+                document.getElementById('card-nama-display').textContent = activeUser.nama;
+
+                // Transisi Tampilan
+                setActiveView('main');
+            } else {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Data Tidak Lengkap',
+                    text: 'Mohon masukkan Nama Lengkap dan Kelas Anda!',
+                    confirmButtonColor: '#3B82F6'
+                });
+            }
+        }
+
+        window.handleLogin = handleLogin;
+
+        function setActiveView(view, options = { force: false }) {
+            const loginView = document.getElementById('login-view');
+            const mainApp = document.getElementById('main-app');
+
+            if (view === currentView && !options.force) {
+                return;
+            }
+
+            if (view === 'login') {
+                if (!options.force && activeUser.nama) {
+                    console.warn('Ignored setActiveView("login") because a user is still logged in.', activeUser);
+                    return;
+                }
+
+                currentView = 'login';
+                loginView.classList.remove('hidden', 'opacity-0');
+                mainApp.classList.add('hidden', 'opacity-0');
+                return;
+            }
+
+            if (view === 'main') {
+                currentView = 'main';
+                mainApp.classList.remove('hidden', 'opacity-0');
+                loginView.classList.add('hidden', 'opacity-0');
+                return;
+            }
+        }
+
+        function initializeViews() {
+            const loginView = document.getElementById('login-view');
+            const mainApp = document.getElementById('main-app');
+            currentView = 'login';
+            loginView.classList.remove('hidden', 'opacity-0');
+            mainApp.classList.add('hidden', 'opacity-0');
+        }
+
+        function handleLogout() {
+            Swal.fire({
+                title: 'Yakin ingin keluar?',
+                text: 'Anda harus memasukkan nama dan kelas lagi untuk masuk.',
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonColor: '#EF4444',
+                cancelButtonColor: '#9CA3AF',
+                confirmButtonText: 'Ya, Keluar'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    activeUser.nama = '';
+                    activeUser.kelas = '';
+                    setActiveView('login', { force: true });
+                    document.getElementById('login-nama').value = '';
+                    document.getElementById('login-kelas').value = '';
+                    document.getElementById('nav-user-name').textContent = 'Siswa';
+                    document.getElementById('nav-user-class').textContent = 'Kelas';
+                    document.getElementById('card-nama-display').textContent = 'Silakan login';
+                }
+            });
+        }
+
+        // --- 3. DATA & TABEL ---
+        let rawData = [];
+
+        async function fetchRegistrations() {
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/registrations`);
+                if (!response.ok) throw new Error('Gagal mengambil data dari server.');
+                const data = await response.json();
+                return Array.isArray(data) ? data : [];
+            } catch (error) {
+                console.warn('Server tidak tersedia, menggunakan data lokal:', error);
+                return [ 
+                    { id: 1, tgl: '05 Agt 2026', nama: 'Wahyu Marvel', kelas: 'XI TKJ 2', keluhan: 'Pusing, Demam', status: 'Istirahat' },
+                    { id: 2, tgl: '05 Agt 2026', nama: 'Riska Kiki', kelas: 'XI RPL 2', keluhan: 'Sakit Perut (Maag)', status: 'Selesai' },
+                    { id: 3, tgl: '04 Agt 2026', nama: 'M.Al RAffi', kelas: 'XI TKJ 2', keluhan: 'Luka Ringan Jatuh', status: 'Selesai' },
+                    { id: 4, tgl: '04 Agt 2026', nama: 'Diana Putri', kelas: 'X TKJ 2', keluhan: 'Asma Kambuh', status: 'Izin Pulang' },
+                    { id: 5, tgl: '03 Agt 2026', nama: 'Fajar Maulana', kelas: 'X TKR 3', keluhan: 'Mual, Muntah', status: 'Izin Pulang' },
+                    { id: 6, tgl: '03 Agt 2026', nama: 'Nabia Khanza', kelas: 'XI RPL 1', keluhan: 'Kram Perut', status: 'Istirahat' }
+                ];
+            }
+        }
+
+        function loadLocalRegistrations() {
+            try {
+                const saved = localStorage.getItem(LOCAL_STORAGE_KEY);
+                if (!saved) return [];
+
+                const parsed = JSON.parse(saved);
+                const cleaned = normalizeRegistrations(parsed);
+
+                if (Array.isArray(parsed) && parsed.some(item => String(item?.nama ?? '').trim().toLowerCase() === 'zhorif faqihan nugroho')) {
+                    saveLocalRegistrations(cleaned);
+                }
+
+                return cleaned;
+            } catch (error) {
+                console.warn('Gagal membaca localStorage:', error);
+                return [];
+            }
+        }
+
+        function saveLocalRegistrations(data) {
+            try {
+                localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(normalizeRegistrations(data)));
+            } catch (error) {
+                console.warn('Gagal menyimpan ke localStorage:', error);
+            }
+        }
+
+        function updateVisitCounter() {
+            const counter = document.getElementById('total-kunjungan');
+            counter.innerHTML = `${rawData.length} <span class="text-sm font-normal text-gray-500">Siswa</span>`;
+        }
+
+        async function loadInitialRegistrations() {
+            const serverData = await fetchRegistrations();
+            const localData = loadLocalRegistrations();
+            rawData = normalizeRegistrations([...localData, ...serverData]);
+            saveLocalRegistrations(rawData);
+            renderTable(rawData);
+            updateVisitCounter();
+        }
+
+        async function submitRegistration(registration) {
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/registrations`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(registration)
+                });
+
+                if (!response.ok) throw new Error('Gagal menyimpan data di server.');
+                const saved = await response.json();
+                rawData.unshift(saved);
+                saveLocalRegistrations(rawData);
+                renderTable(rawData);
+                updateVisitCounter();
+                return saved;
+            } catch (error) {
+                console.warn('POST gagal, menyimpan ke localStorage sebagai fallback:', error);
+                const fallbackEntry = {
+                    id: Date.now(),
+                    tgl: new Date().toLocaleDateString('id-ID', {
+                        day: '2-digit',
+                        month: 'short',
+                        year: 'numeric'
+                    }).replace('.', ''),
+                    nama: registration.nama,
+                    kelas: registration.kelas,
+                    keluhan: registration.keluhan,
+                    status: registration.status || 'Istirahat'
+                };
+                rawData = normalizeRegistrations([fallbackEntry, ...rawData]);
+                saveLocalRegistrations(rawData);
+                renderTable(rawData);
+                updateVisitCounter();
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'Simpan Lokal',
+                    text: 'Server tidak merespons, tapi data telah disimpan sementara di browser.'
+                });
+                return fallbackEntry;
+            }
+        }
+
+        function getStatusBadge(status) {
+            if(status === 'Istirahat') return `<span class="bg-yellow-100 text-yellow-700 px-2.5 py-1 rounded-md text-[11px] font-semibold border border-yellow-200">${status}</span>`;
+            if(status === 'Selesai') return `<span class="bg-green-100 text-green-700 px-2.5 py-1 rounded-md text-[11px] font-semibold border border-green-200">${status}</span>`;
+            if(status === 'Izin Pulang') return `<span class="bg-red-100 text-red-700 px-2.5 py-1 rounded-md text-[11px] font-semibold border border-red-200">${status}</span>`;
+            if(status === 'Layanan Darurat') return `<span class="bg-red-100 text-red-700 px-2.5 py-1 rounded-md text-[11px] font-semibold border border-red-200">Darurat</span>`;
+            if(status === 'Permintaan Obat' || status === 'Permintaan Obat Ringan') return `<span class="bg-blue-100 text-blue-700 px-2.5 py-1 rounded-md text-[11px] font-semibold border border-blue-200">Obat</span>`;
+            if(status === 'Pemesanan Kamar') return `<span class="bg-indigo-100 text-indigo-700 px-2.5 py-1 rounded-md text-[11px] font-semibold border border-indigo-200">Kamar</span>`;
+            if(status === 'Pemeriksaan Mandiri') return `<span class="bg-purple-100 text-purple-700 px-2.5 py-1 rounded-md text-[11px] font-semibold border border-purple-200">Mandiri</span>`;
+            return `<span class="bg-gray-100 text-gray-700 px-2.5 py-1 rounded-md text-[11px] font-semibold border border-gray-200">${status}</span>`;
+        }
+
+        function renderTable(data) {
+            const tbody = document.getElementById('tableBody');
+            const emptyState = document.getElementById('emptyState');
+            tbody.innerHTML = '';
+
+            if(data.length === 0) {
+                emptyState.classList.remove('hidden');
+            } else {
+                emptyState.classList.add('hidden');
+                data.forEach(row => {
+                    const tr = document.createElement('tr');
+                    tr.className = 'hover:bg-blue-50/50 transition';
+                    tr.innerHTML = `
+                        <td class="py-3 px-4 text-gray-500">${row.tgl}</td>
+                        <td class="py-3 px-4 font-medium text-gray-800">${row.nama}</td>
+                        <td class="py-3 px-4 text-gray-600">${row.kelas}</td>
+                        <td class="py-3 px-4 text-gray-600">${row.keluhan}</td>
+                        <td class="py-3 px-4">${getStatusBadge(row.status)}</td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            initializeViews();
+            loadInitialRegistrations();
+            const loginButton = document.getElementById('login-button');
+            if (loginButton) {
+                loginButton.addEventListener('click', handleLogin);
+            }
+        });
+
+        // --- 4. FITUR FILTER ---
+        function filterTable() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const filterStatus = document.getElementById('statusFilter').value;
+
+            const filteredData = rawData.filter(item => {
+                const matchSearch = item.nama.toLowerCase().includes(searchTerm) || 
+                                    item.kelas.toLowerCase().includes(searchTerm) ||
+                                    item.keluhan.toLowerCase().includes(searchTerm);
+                
+                const matchStatus = filterStatus === 'all' || item.status === filterStatus;
+
+                return matchSearch && matchStatus;
+            });
+
+            renderTable(filteredData);
+        }
+
+        // --- 5. FITUR DOWNLOAD CSV ---
+        function downloadCSV() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const filterStatus = document.getElementById('statusFilter').value;
+            const currentDataToExport = rawData.filter(item => {
+                const matchSearch = item.nama.toLowerCase().includes(searchTerm) || item.kelas.toLowerCase().includes(searchTerm);
+                const matchStatus = filterStatus === 'all' || item.status === filterStatus;
+                return matchSearch && matchStatus;
+            });
+
+            if(currentDataToExport.length === 0) {
+                Swal.fire({icon: 'warning', title: 'Data Kosong', text: 'Tidak ada data untuk didownload.'});
+                return;
+            }
+
+            let csvContent = "Tanggal,Nama Siswa,Kelas,Keluhan,Status\n";
+            currentDataToExport.forEach(row => {
+                let keluhan = row.keluhan.replace(/,/g, " -"); 
+                csvContent += `${row.tgl},${row.nama},${row.kelas},${keluhan},${row.status}\n`;
+            });
+
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement("a");
+            link.setAttribute("href", url);
+            link.setAttribute("download", "Data_Kunjungan_UKS_SMKN12.csv");
+            link.style.visibility = 'hidden';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+
+            swalCustom.fire({
+                title: "Berhasil!",
+                text: "Data CSV berhasil diunduh.",
+                icon: "success",
+                timer: 1500,
+                showConfirmButton: false
+            });
+        }
+
+        // --- 6. FITUR LAYANAN & FORM ---
+        function emergency() {
+            if (!activeUser.nama) {
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'Belum Login',
+                    text: 'Silakan login terlebih dahulu.'
+                });
+                return;
+            }
+            swalCustom.fire({
+                title: "Laporan Darurat Dikirim!",
+                text: `${activeUser.nama} (${activeUser.kelas}), harap tenang. Petugas UKS segera memproses permintaan Anda.`,
+                icon: "warning",
+                confirmButtonText: "Mengerti",
+                customClass: {
+                    confirmButton: 'bg-red-500 text-white px-5 py-2 mx-2 rounded-lg font-semibold hover:bg-red-600 transition',
+                }
+            });
+        }
+
+        async function formLayanan(nama) {
+            if (!activeUser.nama) {
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'Belum Login',
+                    text: 'Silakan login terlebih dahulu.'
+                });
+                return;
+            }
+            swalCustom.fire({
+                title: `Form ${nama}`,
+                html: `
+                    <div class="text-left mt-4">
+                        <label class="block text-sm text-gray-600 font-medium mb-1">Nama Lengkap</label>
+                        <input class="w-full border border-gray-300 bg-gray-100 rounded-lg p-2.5 mb-4 focus:outline-none text-sm cursor-not-allowed" id="swal-nama" value="${activeUser.nama}" readonly>
+                        
+                        <label class="block text-sm text-gray-600 font-medium mb-1">Kelas</label>
+                        <input class="w-full border border-gray-300 bg-gray-100 rounded-lg p-2.5 mb-4 focus:outline-none text-sm cursor-not-allowed" id="swal-kelas" value="${activeUser.kelas}" readonly>
+                        
+                        <label class="block text-sm text-gray-600 font-medium mb-1">Keluhan / Keterangan *</label>
+                        <textarea class="w-full border border-gray-300 rounded-lg p-2.5 focus:ring-2 focus:ring-blue-500 outline-none text-sm" id="swal-keluhan" rows="3" placeholder="Tuliskan keluhan atau keterangan..."></textarea>
+                    </div>
+                `,
+                showCancelButton: true,
+                confirmButtonText: "<i class='fa fa-paper-plane me-1'></i> Kirim Data",
+                cancelButtonText: "Batal",
+                focusConfirm: false,
+                preConfirm: () => {
+                    const keluhan = document.getElementById('swal-keluhan').value.trim();
+                    if (!keluhan) {
+                        Swal.showValidationMessage('Kolom Keluhan / Keterangan wajib diisi!');
+                    }
+                    return { keluhan: keluhan }
+                }
+            }).then(async (result) => {
+                if (result.isConfirmed) {
+                    const statusMap = {
+                        'Pendaftaran Masuk UKS': 'Istirahat',
+                        'Layanan Darurat': 'Layanan Darurat',
+                        'Permintaan Obat': 'Permintaan Obat',
+                        'Permintaan Obat Ringan': 'Permintaan Obat',
+                        'Pemesanan Kamar': 'Pemesanan Kamar',
+                        'Pemeriksaan Mandiri': 'Pemeriksaan Mandiri',
+                        'Izin Pulang': 'Izin Pulang'
+                    };
+
+                    await submitRegistration({
+                        nama: activeUser.nama,
+                        kelas: activeUser.kelas,
+                        keluhan: `${nama}: ${result.value.keluhan}`,
+                        status: statusMap[nama] || 'Istirahat'
+                    });
+
+                    setActiveView('main');
+
+                    swalCustom.fire({
+                        title: "Terkirim!",
+                        text: "Data layanan Anda berhasil diproses petugas.",
+                        icon: "success"
+                    });
+                }
+            })
+        }
+
+        function stok() {
+            if (!activeUser.nama) {
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'Belum Login',
+                    text: 'Silakan login terlebih dahulu.'
+                });
+                return;
+            }
+            swalCustom.fire({
+                title: "Informasi Stok Obat",
+                html: `
+                    <div class="text-left mt-4 bg-gray-50 rounded-xl p-4 border border-gray-200 max-h-64 overflow-y-auto custom-scrollbar">
+                        <p class="text-sm text-gray-600 mb-4">Stok obat di bawah ini hanya untuk informasi. Jika kamu ingin mengambil obat, silakan gunakan menu <strong>Permintaan Obat</strong>.</p>
+                        <ul class="space-y-3">
+                            ${[{
+                                name: 'Paracetamol',
+                                amount: '75 Strip',
+                                color: 'blue'
+                            }, {
+                                name: 'Antasida (Maag)',
+                                amount: '20 Strip',
+                                color: 'teal'
+                            }, {
+                                name: 'Amoxsilin',
+                                amount: '50 Strip',
+                                color: 'green'
+                            }, {
+                                name: 'Oralit',
+                                amount: '30 Sachet',
+                                color: 'yellow'
+                            }, {
+                                name: 'Plester Luka',
+                                amount: '100 Pcs',
+                                color: 'orange'
+                            }, {
+                                name: 'Vitamin C',
+                                amount: '40 Botol',
+                                color: 'red'
+                            }, {
+                                name: 'Minyak Kayu Putih',
+                                amount: '25 Botol',
+                                color: 'indigo'
+                            }, {
+                                name: 'Salep Luka',
+                                amount: '18 Tube',
+                                color: 'sky'
+                            }, {
+                                name: 'Kompres Dingin',
+                                amount: '35 Pcs',
+                                color: 'cyan'
+                            }].map(item => `
+                                <li class="flex justify-between items-center bg-white p-3 rounded-lg shadow-sm border border-gray-100">
+                                    <div class="flex items-center gap-2">
+                                        <i class="fa fa-pills text-${item.color}-500 w-5"></i>
+                                        <span class="font-medium text-sm text-gray-700">${item.name}</span>
+                                    </div>
+                                    <span class="bg-${item.color}-100 text-${item.color}-700 text-xs font-bold px-3 py-1 rounded-full">${item.amount}</span>
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+                `,
+                icon: "info",
+                confirmButtonText: "Tutup"
+            })
+        }
+    </script>
+</body>
+</html>
